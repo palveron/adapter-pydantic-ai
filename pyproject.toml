@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "palveron-pydantic-ai"
+version = "1.1.0"
+description = "Official Palveron Pydantic AI integration — type-safe agent governance with structured output validation, MCP context forwarding, and audit trails."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Palveron", email = "hello@palveron.com" }]
+keywords = [
+    "palveron",
+    "pydantic-ai",
+    "pydantic",
+    "ai-governance",
+    "guardrails",
+    "eu-ai-act",
+    "compliance",
+    "type-safe",
+    "structured-output",
+    "mcp",
+    "audit-trail",
+    "pii-detection",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "palveron-sdk>=1.1.0",
+    "pydantic-ai>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "mypy>=1.10", "ruff>=0.5", "build"]
+
+[project.urls]
+Homepage = "https://palveron.com"
+Documentation = "https://docs.palveron.com/integrations/pydantic-ai"
+Repository = "https://github.com/palveron/adapter-pydantic-ai"
+Issues = "https://github.com/palveron/adapter-pydantic-ai/issues"
+Changelog = "https://github.com/palveron/adapter-pydantic-ai/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["palveron_pydantic_ai"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
